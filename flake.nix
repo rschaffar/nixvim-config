@@ -46,12 +46,22 @@
 
           nvim = nixvim'.makeNixvimWithModule nixvimModule;
           nvimLight = nixvim'.makeNixvimWithModule lightNixvimModule;
+
+          checkKeymaps =
+            profile: editor:
+            inputs.nixpkgs.legacyPackages.${system}.runCommandLocal "nixvim-keymaps-${profile}" { } ''
+              export HOME="$TMPDIR"
+              ${editor}/bin/nvim --headless -n -i NONE -c 'luafile ${./tests/keymaps.lua}' -c 'cquit 1'
+              touch "$out"
+            '';
         in
         {
           checks = {
             # Run `nix flake check .` to verify that your config is not broken
             default = nixvimLib.check.mkTestDerivationFromNixvimModule nixvimModule;
             light = nixvimLib.check.mkTestDerivationFromNixvimModule lightNixvimModule;
+            keymaps = checkKeymaps "default" nvim;
+            keymaps-light = checkKeymaps "light" nvimLight;
           };
 
           packages = {

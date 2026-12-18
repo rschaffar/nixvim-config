@@ -179,7 +179,8 @@
       };
     }
 
-  ] ++ lib.optionals (!light) [
+  ]
+  ++ lib.optionals (!light) [
     # === GIT ===
     {
       mode = "n";
@@ -384,7 +385,8 @@
       };
     }
 
-  ] ++ [
+  ]
+  ++ [
     # === NEO-TREE (Explorer) ===
     {
       mode = "n";
@@ -496,7 +498,8 @@
     }
 
     # === MARKDOWN ===
-  ] ++ lib.optionals (!light) [
+  ]
+  ++ lib.optionals (!light) [
     {
       mode = "n";
       key = "<leader>mg";
@@ -505,7 +508,8 @@
         desc = "Preview Markdown";
       };
     }
-  ] ++ [
+  ]
+  ++ [
     {
       mode = "n";
       key = "<leader>me";
@@ -660,7 +664,8 @@
       };
     }
 
-  ] ++ lib.optionals (!light) [
+  ]
+  ++ lib.optionals (!light) [
     # === DEBUG (DAP) ===
     {
       mode = "n";
@@ -743,7 +748,8 @@
       };
     }
 
-  ] ++ [
+  ]
+  ++ [
     # === SPLITS ===
     {
       mode = "n";
@@ -845,10 +851,10 @@
     }
     {
       mode = "n";
-      key = "gr";
+      key = "grr";
       action = "<cmd>Glance references<CR>";
       options = {
-        desc = "Goto references";
+        desc = "Glance references";
       };
     }
     {
@@ -1011,7 +1017,8 @@
       };
     }
 
-  ] ++ lib.optionals (!light) [
+  ]
+  ++ lib.optionals (!light) [
     # === JAVA ===
     {
       mode = "n";
@@ -1102,7 +1109,8 @@
       };
     }
 
-  ] ++ [
+  ]
+  ++ [
     # === LSP SYMBOLS (Telescope) ===
     {
       mode = "n";

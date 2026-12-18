@@ -15,13 +15,13 @@ A fully declarative Neovim configuration built as a [Nix flake](https://nixos.wi
 - Harpoon for quick file navigation
 - DAP for debugging
 - Git integration (lazygit)
-- Glance for LSP peek definitions/references
-- Search and replace with Spectre
+- Glance for LSP peek definitions/references, LazyDev for Neovim Lua development
+- Search and replace with Grug-far
 - Code folding with nvim-ufo
 - Session management
 - Which-key for keybinding discovery
 - Mini.nvim utilities
-- Catppuccin colorscheme + Lualine statusline
+- Tokyo Night Moon colorscheme + Lualine statusline
 
 ## Usage
 
@@ -34,13 +34,28 @@ nix run github:rschaffar/nixvim-config
 # Run the light config for headless / low-bandwidth machines
 nix run github:rschaffar/nixvim-config#light
 
-# Verify both configs build without errors
+# Build both profiles and run startup and keymap checks
 nix flake check
 ```
 
 The `light` output disables the heaviest bundled tooling (Java, C#/.NET, C/C++, Python, Scala, JS/TS, Bash, Nix LSP stacks, DAP helpers, Git tooling, and extra desktop utilities) while keeping the core editor/plugins.
 
 To integrate into an existing flake, add this as an input and include the package in your environment.
+
+## Navigation and editing
+
+`Space` is the leader. In normal mode, `gr` is an LSP prefix, not a command:
+`grr` opens Glance references, `gra` offers code actions, `grn` renames,
+`gri` jumps to implementations, `grt` jumps to type definitions, and `grx` runs a code lens.
+
+Tree-sitter shortcuts depend on the language's available queries:
+
+- Use `af`/`if` for a function, `ac`/`ic` for a class, `aa`/`ia` for a parameter,
+  `ai`/`ii` for a conditional, `al`/`il` for a loop, and `ab`/`ib` for a block.
+  For example, `vaf` selects a function and `cia` changes a parameter.
+- `]m`/`[m` jump to function starts, `]M`/`[M` to ends, `]]`/`[[` to class starts,
+  `][`/`[]` to class ends, and `]a`/`[a` to parameters. Repeat forward with `;` or backward with `,`.
+- `Space sa`/`Space sA` swap the current parameter with the next/previous one.
 
 ## Project formatters
 

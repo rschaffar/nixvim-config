@@ -145,10 +145,9 @@ in
     yaml.enable = false;
   };
 
-  extraPlugins = [ pkgs.vimPlugins.neodev-nvim ];
+  plugins.lazydev.enable = true;
 
   extraConfigLua = ''
-    require("neodev").setup()
     local border = "rounded"
     vim.diagnostic.config({ float = { border = border } })
 
