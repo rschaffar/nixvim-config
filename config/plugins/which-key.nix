@@ -59,8 +59,8 @@
           group = "LSP";
         }
         {
-          __unkeyed-1 = "<leader>lg";
-          group = "Glance";
+          __unkeyed-1 = "gr";
+          group = "LSP";
         }
         {
           __unkeyed-1 = "<leader>j";
