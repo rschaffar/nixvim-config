@@ -16,7 +16,6 @@
     rose-pine
     kanagawa-nvim
     onedark-nvim
-    nightfox-nvim
   ];
 
   # Theme switcher (Telescope picker with live preview)
@@ -74,14 +73,6 @@
       "kanagawa-lotus",
       -- OneDark
       "onedark",
-      -- Nightfox
-      "nightfox",
-      "dayfox",
-      "dawnfox",
-      "duskfox",
-      "nordfox",
-      "terafox",
-      "carbonfox",
     }
 
     function ThemeSwitcher()
